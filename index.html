@@ -1,0 +1,46 @@
+<!DOCTYPE html> <!-- Declara que o documento usa HTML5 padrão -->
+<html lang="pt-BR"> <!-- Define o idioma principal da página como português do Brasil -->
+<head>
+  <meta charset="utf-8"> <!-- Garante suporte a acentos e caracteres especiais (ç, ã, R$, etc.) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta a escala da página em telas menores/celulares -->
+  <title>ERP Simples – Gestão para Pequenos Comércios</title> <!-- Título exibido na aba do navegador -->
+  <link rel="stylesheet" href="style.css"> <!-- Liga o arquivo externo de estilos CSS à página -->
+</head>
+<body>
+  <!-- Barra lateral fixa de navegação e ações gerais do sistema -->
+  <aside class="sidebar" aria-label="Menu principal">
+    <div class="brand">
+      <div class="logo">ERP<span>Loja</span></div> <!-- Nome/marca do sistema; o <span> permite destacar parte do texto -->
+      <p class="subtitle">Protótipo local • Sem emissão fiscal</p> <!-- Resumo rápido do propósito do projeto -->
+    </div>
+
+    <!-- Menu de navegação entre as telas do sistema -->
+    <nav id="nav" class="nav-menu">
+      <button type="button" data-view="dashboard" class="nav-btn active">Painel</button> <!-- Tela inicial ativa por padrão -->
+      <button type="button" data-view="stock" class="nav-btn">Estoque</button> <!-- Tela de cadastro e controle de produtos -->
+      <button type="button" data-view="sales" class="nav-btn">Vendas</button> <!-- Tela de registro de vendas e baixa de estoque -->
+      <button type="button" data-view="cashflow" class="nav-btn">Fluxo de caixa</button> <!-- Tela de entradas, saídas e saldo -->
+    </nav>
+
+    <!-- Rodapé da barra lateral com ações de dados locais e identificação do projeto -->
+    <div class="sidebar-footer">
+      <button type="button" id="btn-export" class="btn ghost sm">Exportar JSON</button> <!-- Baixa um arquivo .json com os dados atuais -->
+      <label class="btn ghost sm file-label">
+        Importar JSON <!-- Permite carregar um backup .json salvo anteriormente -->
+        <input type="file" id="input-import" accept=".json,application/json" hidden> <!-- Input de arquivo oculto acionado pelo label -->
+      </label>
+      <button type="button" id="btn-reset" class="btn danger sm">Restaurar exemplo</button> <!-- Reseta os dados para o estado inicial de demonstração -->
+      <p class="project-info">Extensão &amp; Dev Web • ADS – IFSP Bragança</p> <!-- Identificação acadêmica do trabalho -->
+    </div>
+  </aside>
+
+  <!-- Área principal onde o JavaScript renderiza o conteúdo da tela selecionada -->
+  <main id="main" class="main-content"></main>
+
+  <!-- Elemento de notificação temporária (toast) no canto/base da tela -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Carrega o JavaScript no final do body para garantir que o HTML exista antes de manipular o DOM -->
+  <script src="app.js"></script>
+</body>
+</html>

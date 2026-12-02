@@ -1,0 +1,404 @@
+/* Inicio da explicacao - Pessoa 5 */
+
+/* ==================== 1. VARIÁVEIS DE TEMA (CORES) ==================== */
+:root {
+  --bg: #f3f6ef;          /* Cor de fundo geral da aplicação */
+  --card: #ffffff;        /* Cor de fundo dos cartões/containers */
+  --ink: #17261b;         /* Cor principal do texto */
+  --muted: #5d6e61;       /* Cor secundária para legendas e rótulos */
+  --line: #dde5d8;        /* Cor de bordas e divisórias sutis */
+  --brand: #0f8a3c;       /* Cor principal de destaque (botões, item ativo) */
+  --brand-ink: #ffffff;   /* Cor do texto sobre a cor principal */
+  --income: #0f8a3c;      /* Cor para valores positivos / entradas */
+  --expense: #c2410c;     /* Cor para valores negativos / saídas / perigo */
+  --warn: #b45309;        /* Cor de alerta (ex.: estoque baixo) */
+  --radius: 10px;         /* Raio padrão de arredondamento de bordas */
+}
+
+/* Suporte automático ao tema escuro quando o sistema operacional está em dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1712;
+    --card: #18231b;
+    --ink: #e8f1ea;
+    --muted: #9bb0a0;
+    --line: #2a3a2e;
+    --brand: #3fbf6a;
+    --brand-ink: #06220f;
+    --income: #4cd07a;
+    --expense: #fb923c;
+    --warn: #fbbf24;
+  }
+}
+
+/* ==================== 2. RESET E BASE ==================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* Faz padding e border entrarem no cálculo de largura/altura */
+}
+
+html,
+body {
+  margin: 0; /* Remove margens padrão do navegador */
+  min-height: 100%; /* Garante altura mínima da tela */
+}
+
+body {
+  display: flex; /* Coloca menu lateral (aside) e conteúdo principal (main) lado a lado */
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ==================== 3. ESTRUTURA (SIDEBAR E CONTEÚDO) ==================== */
+.sidebar {
+  width: 240px; /* Largura fixa da barra lateral no desktop */
+  flex-shrink: 0; /* Impede que a barra encolha quando o conteúdo crescer */
+  background-color: var(--card);
+  border-right: 1px solid var(--line);
+  padding: 20px 14px;
+  position: sticky; /* Mantém o menu visível enquanto rola a página */
+  top: 0;
+  height: 100vh; /* Ocupa 100% da altura da janela */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  padding: 0 8px;
+}
+
+.logo span {
+  color: var(--brand); /* Destaca a palavra "Loja" */
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.nav-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.nav-btn:hover {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+.nav-btn.active {
+  background-color: var(--brand);
+  color: var(--brand-ink);
+}
+
+.sidebar-footer {
+  margin-top: auto; /* Empurra o rodapé para a parte inferior do menu */
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.file-label {
+  text-align: center; /* Centraliza o texto do botão de importar arquivo */
+}
+
+.project-info {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.main-content {
+  flex: 1; /* Ocupa o restante da largura disponível ao lado do menu */
+  padding: 28px;
+  max-width: 1120px;
+  min-width: 0; /* Evita estouro de largura causado por tabelas largas */
+}
+
+/* ==================== 4. TIPOGRAFIA E GRADES ==================== */
+h1 {
+  margin: 0 0 4px;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 0 0 22px;
+  color: var(--muted);
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+}
+
+.grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Colunas automáticas responsivas */
+}
+
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.section-gap {
+  margin-top: 14px;
+}
+
+/* ==================== 5. COMPONENTES (CARDS, TABELAS, FORMULÁRIOS, BOTÕES) ==================== */
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.kpi-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.kpi-value {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 2px;
+}
+
+.income {
+  color: var(--income);
+}
+
+.expense {
+  color: var(--expense);
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.table-wrap {
+  overflow-x: auto; /* Permite rolagem horizontal em telas pequenas sem quebrar o layout */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse; /* Junta as bordas das células da tabela */
+}
+
+th,
+td {
+  text-align: left;
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+td.num,
+th.num {
+  text-align: right; /* Alinha números e valores monetários à direita */
+  white-space: nowrap;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  align-items: end; /* Alinha os botões na base junto aos campos */
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+input,
+select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--brand);
+  background-color: var(--brand);
+  color: var(--brand-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn.ghost {
+  background-color: transparent;
+  color: var(--brand);
+}
+
+.btn.danger {
+  border-color: var(--expense);
+  background-color: transparent;
+  color: var(--expense);
+}
+
+.btn.sm {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+/* Destaque visual de foco via teclado (acessibilidade) */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+label:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.empty-state {
+  color: var(--muted);
+  padding: 14px 0;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 14px 0;
+}
+
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+svg text {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%); /* Centraliza horizontalmente */
+  background-color: var(--ink);
+  color: var(--bg);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none; /* Não bloqueia cliques quando invisível */
+  transition: opacity 0.2s ease;
+  z-index: 20;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+/* ==================== 6. RESPONSIVIDADE (TELAS MENORES) ==================== */
+@media (max-width: 760px) {
+  body {
+    flex-direction: column; /* Empilha menu no topo e conteúdo embaixo */
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 10px 12px;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .subtitle,
+  .sidebar-footer {
+    display: none; /* Esconde textos extras no topo mobile para economizar espaço */
+  }
+
+  .nav-menu {
+    flex-direction: row;
+    overflow-x: auto;
+    margin-top: 0;
+  }
+
+  .nav-btn {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+}
+
+/* Fim da explicacao - Pessoa 5 */
